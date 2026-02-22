@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سندويجي </title>
+
+<style>
+
+/* إعدادات عامة */
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+font-family:Tahoma;
+background:radial-gradient(circle at top,#2b0f05,#0f0f0f 65%);
+text-align:center;
+color:#ffd54f;
+}
+
+/* ================= الهيدر ================= */
+header{
+height:340px;
+background:
+linear-gradient(to bottom,rgba(0,0,0,0.35),rgba(0,0,0,0.85)),
+url("WhatsApp Image 2026-02-21 at 5.39.11 PM.jpeg") center center / cover no-repeat;
+box-shadow:0 12px 45px rgba(255,140,0,0.6);
+}
+
+/* ================= أزرار التنقل ================= */
+nav{
+margin:30px 0;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:18px;
+}
+
+nav button{
+background:linear-gradient(45deg,#ffb300,#ff6f00);
+color:#3e0a00;
+border:none;
+padding:16px 34px;
+font-weight:bold;
+border-radius:50px;
+cursor:pointer;
+transition:0.35s;
+font-size:17px;
+box-shadow:0 6px 18px rgba(255,111,0,0.5);
+}
+
+nav button:hover{
+background:linear-gradient(45deg,#b71c1c,#ff8f00);
+color:white;
+transform:translateY(-4px) scale(1.05);
+}
+
+/* ================= الترحيب ================= */
+#welcome{
+min-height:65vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:25px;
+padding:20px;
+}
+
+/* صورة الترحيب */
+#welcome img{
+width:70%;
+max-width:320px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(255,140,0,0.6);
+}
+
+/* جملة الترحيب */
+#welcome p{
+font-size:28px;
+font-weight:bold;
+color:#ffcc80;
+text-shadow:0 0 15px rgba(255,140,0,0.8);
+}
+
+/* ================= المنيو ================= */
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:35px;
+padding:40px;
+}
+
+.hidden{
+display:none;
+}
+
+/* كرت الصنف */
+.dish{
+background:linear-gradient(to bottom,#1a1a1a,#0d0d0d);
+border-radius:22px;
+box-shadow:0 10px 30px rgba(255,140,0,0.25);
+overflow:hidden;
+transition:0.4s;
+border-top:6px solid #ffb300;
+}
+
+.dish:hover{
+transform:translateY(-10px) scale(1.04);
+border-top:6px solid #b71c1c;
+box-shadow:0 15px 40px rgba(255,111,0,0.6);
+}
+
+/* صور وفيديو */
+.dish img,
+.dish video{
+width:100%;
+height:190px;
+object-fit:cover;
+}
+
+/* اسم الصنف */
+.dish p{
+padding:18px;
+font-weight:bold;
+color:#ffd54f;
+font-size:18px;
+text-shadow:0 0 8px rgba(255,140,0,0.6);
+}
+
+/* ================= الفوتر ================= */
+footer{
+background:linear-gradient(90deg,#b71c1c,#ff6f00);
+color:white;
+padding:22px;
+margin-top:50px;
+font-weight:bold;
+letter-spacing:1px;
+box-shadow:0 -5px 20px rgba(255,111,0,0.6);
+}
+
+</style>
+</head>
+
+<body>
+
+<header></header>
+
+<nav>
+<button onclick="showSection('sandwich')">السندويش</button>
+<button onclick="showSection('burger')">البرغر</button>
+<button onclick="showSection('offers')">العروضات</button>
+</nav>
+
+<section id="welcome">
+<img src="WhatsApp Image 2026-02-21 at 5.43.39 PM.jpeg" alt="صورة ترحيب">
+<p>نتميز بلقمتنا وطعمتنا بتحكي عنا</p>
+</section>
+
+<section id="sandwich" class="menu hidden">
+<div class="dish">
+<img src="s1.jpg">
+<p>مقانق – 270000</p>
+</div>
+<div class="dish">
+<img src="s2.jpg">
+<p>سجق – 270000</p>
+</div>
+</section>
+
+<section id="burger" class="menu hidden">
+<div class="dish">
+<img src="b1.jpg">
+<p>غولد برغر – 400000</p>
+</div>
+<div class="dish">
+<img src="b2.jpg">
+<p>تشيز برغر – 360000</p>
+</div>
+</section>
+
+<section id="offers" class="menu hidden">
+<div class="dish">
+<video controls>
+<source src="offer1.mp4" type="video/mp4">
+</video>
+<p>عرض خاص</p>
+</div>
+<div class="dish">
+<video controls>
+<source src="offer2.mp4" type="video/mp4">
+</video>
+<p>عرض عائلي</p>
+</div>
+</section>
+
+<footer>
+©️ سندويجي
+</footer>
+
+<script>
+function showSection(id){
+document.getElementById("welcome").style.display="none";
+document.querySelectorAll(".menu").forEach(section=>{
+section.classList.add("hidden");
+});
+document.getElementById(id).classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
